@@ -532,7 +532,7 @@ get("pay-report").addEventListener("click",()=>{
   if(!/^\d{5}$/.test(v)){ get("pay-report-error").textContent="請輸入 5 位數字的末五碼。"; return; }
   get("pay-report-error").textContent="";
   const bd=(window.__lastBirth||"");
-  const msg=`我已匯款 NT$200（天賦數字完整報告）\n匯款帳號末五碼：${v}`+(bd?`\n我的生日：${bd}`:"");
+  const msg=`我已匯款 NT$200（天賦數字完整報告）\n匯款帳號末五碼：${v}`+(bd?`\n我的生日：${bd}`:"")+((typeof reading!=="undefined"&&reading&&reading.life)?`\n我的主性格：${reading.life} 號`:"");
   window.open("https://line.me/R/msg/text/?"+encodeURIComponent(msg),"_blank");
 });
 get("pay-start").addEventListener("click",()=>{
